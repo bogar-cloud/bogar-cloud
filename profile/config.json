@@ -1,5 +1,5 @@
 {
-  "username": "visitaevabdul-cloud",
+  "username": "bogar-cloud",
   "name": "BOGAR",
   "role": "ML / LLM Engineer in Progress",
   "tagline": "Learning · Building · Shipping",
@@ -33,13 +33,13 @@
     {"title":"Benchmarking & Final Review","state":"planned"}
   ],
   "projects": [
-    {"name":"MachineLearningRoadmap","url":"https://github.com/visitaevabdul-cloud/MachineLearningRoadmap","description":"A learning path through machine learning and LLM engineering.","language":"Roadmap","tags":["ML","LLM"]},
-    {"name":"BasisShieldLoRA","url":"https://github.com/visitaevabdul-cloud/BasisShieldLoRA","description":"A repository exploring LoRA and model adaptation.","language":"LoRA","tags":["LLM","Research"]}
+    {"name":"MachineLearningRoadmap","url":"https://github.com/bogar-cloud/MachineLearningRoadmap","description":"A learning path through machine learning and LLM engineering.","language":"Roadmap","tags":["ML","LLM"]},
+    {"name":"BasisShieldLoRA","url":"https://github.com/bogar-cloud/BasisShieldLoRA","description":"A repository exploring LoRA and model adaptation.","language":"LoRA","tags":["LLM","Research"]}
   ],
   "links": [
-    {"name":"GitHub","icon":"Github","url":"https://github.com/visitaevabdul-cloud","caption":"@visitaevabdul-cloud"},
-    {"name":"Roadmap","icon":"Git","url":"https://github.com/visitaevabdul-cloud/MachineLearningRoadmap","caption":"Learning path"},
-    {"name":"LoRA","icon":"layers","url":"https://github.com/visitaevabdul-cloud/BasisShieldLoRA","caption":"Project"},
-    {"name":"Source","icon":"code","url":"https://github.com/visitaevabdul-cloud/bogar-cloud","caption":"Profile repository"}
+    {"name":"GitHub","icon":"Github","url":"https://github.com/bogar-cloud","caption":"@bogar-cloud"},
+    {"name":"Roadmap","icon":"Git","url":"https://github.com/bogar-cloud/MachineLearningRoadmap","caption":"Learning path"},
+    {"name":"LoRA","icon":"layers","url":"https://github.com/bogar-cloud/BasisShieldLoRA","caption":"Project"},
+    {"name":"Source","icon":"code","url":"https://github.com/bogar-cloud/bogar-cloud","caption":"Profile repository"}
   ]
 }
