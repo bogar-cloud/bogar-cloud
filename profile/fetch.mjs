@@ -1,12 +1,45 @@
-import fs from 'node:fs';
+import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
+const root = new URL('./',import.meta.url);
+const config = JSON.parse(await readFile(new URL('config.json',root),'utf8'));
 const token=process.env.GITHUB_TOKEN;
-if(!token){console.log('No GITHUB_TOKEN; keeping current data.');process.exit(0)}
-const {username}=JSON.parse(fs.readFileSync('profile/config.json'));
-async function query(q,v){const r=await fetch('https://api.github.com/graphql',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})});const j=await r.json();if(!r.ok||j.errors)throw Error(JSON.stringify(j.errors||r.status));return j.data.user}
-const u=await query('query($login:String!){user(login:$login){contributionsCollection{totalCommitContributions totalPullRequestContributions totalIssueContributions contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}} repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount}}}',{login:username});
-let repos=[],cursor=null;do{const x=await query('query($login:String!,$cursor:String){user(login:$login){repositories(first:50,after:$cursor,privacy:PUBLIC,ownerAffiliations:OWNER){pageInfo{hasNextPage endCursor}nodes{stargazerCount languages(first:100){edges{size node{name}}}}}}}',{login:username,cursor});repos.push(...x.repositories.nodes);cursor=x.repositories.pageInfo.hasNextPage?x.repositories.pageInfo.endCursor:null}while(cursor);
-const c=u.contributionsCollection,cal=c.contributionCalendar,langs={};for(const r of repos)for(const e of r.languages.edges)langs[e.node.name]=(langs[e.node.name]||0)+e.size;
-const days=cal.weeks.flatMap(w=>w.contributionDays);let longest=0,run=0;for(const day of days){run=day.contributionCount?run+1:0;longest=Math.max(longest,run)}
-let current=0;for(let i=days.length-1;i>=0;i--){if(i===days.length-1&&days[i].contributionCount===0)continue;if(days[i].contributionCount===0)break;current++}
-const data={updatedAt:new Date().toISOString(),stats:[c.totalCommitContributions,c.totalPullRequestContributions,c.totalIssueContributions,repos.reduce((n,r)=>n+r.stargazerCount,0),u.repositories.totalCount],languages:Object.entries(langs).sort((a,b)=>b[1]-a[1]),weeks:cal.weeks,total:cal.totalContributions,current,longest};
-fs.mkdirSync('profile/data',{recursive:true});fs.writeFileSync('profile/data/github.json',JSON.stringify(data,null,2));console.log('GitHub metrics updated');
+if (!token) { console.log('No GITHUB_TOKEN; keeping the existing data or showing sample data.'); process.exit(0); }
+async function graphql(query,variables) {
+  const res=await fetch('https://api.github.com/graphql',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','User-Agent':'BOGAR-profile'},body:JSON.stringify({query,variables})});
+  const body=await res.json();
+  if (!res.ok||body.errors?.length) throw new Error(body.errors?.map(e=>e.message).join('; ') || 'HTTP '+res.status);
+  return body.data;
+}
+const core=await graphql(`query($login:String!){
+  user(login:$login){
+    login followers{totalCount}
+    contributionsCollection{
+      totalCommitContributions totalPullRequestContributions totalIssueContributions
+      contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}
+    }
+  }
+}`,{login:config.username});
+if (!core.user) throw new Error('GitHub user not found');
+const repos=[]; let cursor=null;
+do {
+  const result=await graphql(`query($login:String!,$cursor:String){
+    user(login:$login){repositories(first:100,after:$cursor,privacy:PUBLIC,ownerAffiliations:OWNER){
+      pageInfo{hasNextPage endCursor}
+      nodes{name url description stargazerCount isFork primaryLanguage{name color} languages(first:100,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}
+    }}
+  }`,{login:config.username,cursor});
+  const page=result.user.repositories;
+  repos.push(...page.nodes);
+  cursor=page.pageInfo.hasNextPage?page.pageInfo.endCursor:null;
+} while(cursor);
+const data=core.user.contributionsCollection, calendar=data.contributionCalendar;
+const languages={};
+for(const repo of repos.filter(r=>!r.isFork)) for(const edge of repo.languages.edges) {
+  const name=edge.node.name;
+  languages[name]??={size:0,color:edge.node.color};
+  languages[name].size+=edge.size;
+}
+const out={stats:{commits:data.totalCommitContributions,prs:data.totalPullRequestContributions,issues:data.totalIssueContributions,stars:repos.reduce((a,r)=>a+r.stargazerCount,0),repos:repos.length,followers:core.user.followers.totalCount},contributions:{total:calendar.totalContributions,days:calendar.weeks.flatMap(w=>w.contributionDays)},languages,repos:repos.map(({name,url,description,stargazerCount,primaryLanguage})=>({name,url,description,stars:stargazerCount,language:primaryLanguage?.name??null}))};
+await mkdir(new URL('data/',root),{recursive:true});
+await writeFile(new URL('data/github.tmp',root),JSON.stringify(out,null,2)+'\n');
+await rename(new URL('data/github.tmp',root),new URL('data/github.json',root));
+console.log('Fetched visible GitHub activity and public repositories for '+config.username);

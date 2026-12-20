@@ -1,70 +1,45 @@
 {
   "username": "visitaevabdul-cloud",
   "name": "BOGAR",
-  "role": "ML / LLM Engineer in progress",
-  "subtitle": "Learning · Building · Experimenting",
-  "roadmap": [
-    "NumPy",
-    "PyTorch Tensors & GPU",
-    "Autograd & Gradient Descent",
-    "Neural Networks",
-    "Training Pipeline",
-    "Text Processing & Embeddings",
-    "Attention & Transformers",
-    "Hugging Face Transformers",
-    "Inference & Quantization",
-    "LLM Serving & FastAPI",
-    "Fine-Tuning / LoRA / QLoRA",
-    "Hybrid Search & Reranking",
-    "Benchmarking & Final Review"
+  "role": "ML / LLM Engineer in Progress",
+  "tagline": "Learning · Building · Shipping",
+  "location": "",
+  "about": [
+    {"message":"Exploring ML and LLM engineering","date":"now"},
+    {"message":"Neural networks and training pipelines","date":"next"},
+    {"message":"Completed Autograd & Gradient Descent","date":"stage 03"},
+    {"message":"Practiced PyTorch tensors and GPU computing","date":"stage 02"},
+    {"message":"Started the ML / LLM roadmap with NumPy","date":"stage 01"}
   ],
-  "completed": 3,
   "stack": [
-    "Python",
-    "NumPy",
-    "PyTorch",
-    "CUDA",
-    "Transformers",
-    "Hugging Face",
-    "FastAPI",
-    "Qdrant",
-    "PEFT",
-    "LoRA",
-    "QLoRA",
-    "bitsandbytes",
-    "Accelerate",
-    "TensorBoard",
-    "Pandas",
-    "Matplotlib"
+    {"name":"Python","icon":"Python"},{"name":"NumPy","icon":"Numpy"},{"name":"PyTorch","icon":"Pytorch"},{"name":"CUDA","icon":"Nvidia"},
+    {"name":"Jupyter","icon":"Jupyter"},{"name":"Git","icon":"Git"},{"name":"Hugging Face","icon":"Huggingface"},{"name":"FastAPI","icon":"Fastapi"},
+    {"name":"Transformers","icon":"transformer"},{"name":"Qdrant","icon":"qdrant"},{"name":"PEFT","icon":"peft"},{"name":"LoRA","icon":"layers"},
+    {"name":"QLoRA","icon":"layers"},{"name":"bitsandbytes","icon":"bits"},{"name":"Accelerate","icon":"rocket"},{"name":"GitHub","icon":"Github"}
+  ],
+  "roadmap": [
+    {"title":"NumPy","state":"done"},
+    {"title":"PyTorch Tensors & GPU","state":"done"},
+    {"title":"Autograd & Gradient Descent","state":"done"},
+    {"title":"Neural Networks","state":"next"},
+    {"title":"Training Pipeline","state":"planned"},
+    {"title":"Text Processing & Embeddings","state":"planned"},
+    {"title":"Attention & Transformers","state":"planned"},
+    {"title":"Hugging Face Transformers","state":"planned"},
+    {"title":"Inference & Quantization","state":"planned"},
+    {"title":"LLM Serving & FastAPI","state":"planned"},
+    {"title":"Fine-Tuning, LoRA & QLoRA","state":"planned"},
+    {"title":"Hybrid Search & Reranking","state":"planned"},
+    {"title":"Benchmarking & Final Review","state":"planned"}
   ],
   "projects": [
-    {
-      "name": "BasisShieldLoRA",
-      "description": "LoRA research & experiments.",
-      "url": "https://github.com/visitaevabdul-cloud/BasisShieldLoRA"
-    },
-    {
-      "name": "MachineLearningRoadmap",
-      "description": "Tracking ML engineering progress.",
-      "url": "https://github.com/visitaevabdul-cloud/MachineLearningRoadmap"
-    }
+    {"name":"MachineLearningRoadmap","url":"https://github.com/visitaevabdul-cloud/MachineLearningRoadmap","description":"A learning path through machine learning and LLM engineering.","language":"Roadmap","tags":["ML","LLM"]},
+    {"name":"BasisShieldLoRA","url":"https://github.com/visitaevabdul-cloud/BasisShieldLoRA","description":"A repository exploring LoRA and model adaptation.","language":"LoRA","tags":["LLM","Research"]}
   ],
   "links": [
-    {
-      "label": "GitHub",
-      "url": "https://github.com/visitaevabdul-cloud"
-    },
-    {
-      "label": "LoRA project",
-      "url": "https://github.com/visitaevabdul-cloud/BasisShieldLoRA"
-    },
-    {
-      "label": "ML Roadmap",
-      "url": "https://github.com/visitaevabdul-cloud/MachineLearningRoadmap"
-    },
-    {
-      "label": "Source",
-      "url": "https://github.com/visitaevabdul-cloud/bogar-cloud"
-    }
+    {"name":"GitHub","icon":"Github","url":"https://github.com/visitaevabdul-cloud","caption":"@visitaevabdul-cloud"},
+    {"name":"Roadmap","icon":"Git","url":"https://github.com/visitaevabdul-cloud/MachineLearningRoadmap","caption":"Learning path"},
+    {"name":"LoRA","icon":"layers","url":"https://github.com/visitaevabdul-cloud/BasisShieldLoRA","caption":"Project"},
+    {"name":"Source","icon":"code","url":"https://github.com/visitaevabdul-cloud/bogar-cloud","caption":"Profile repository"}
   ]
 }
